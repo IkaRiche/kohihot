@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KOHIHOT — SMART-STOP 24/7 | Сеть модульных придорожных отелей</title>
+<meta name="description" content="SMART-STOP 24/7 — автономная сеть модульных микро-отелей у трасс. Без ресепшена, без персонала на площадке, установка за 1–2 дня. Для инвесторов, владельцев площадок и B2B-заказчиков." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,4 93,27 93,73 50,96 7,73 7,27%22 fill=%22%230f2438%22/></svg>" />
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,650,500&f[]=satoshi@400,500,600,700&display=swap" />
+
+<link rel="stylesheet" href="../base.css" />
+<link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+<a href="#main" class="sr-only">Перейти к содержимому</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="#main" class="brand" aria-label="KOHIHOT — на главную">
+      <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="markGrad" x1="20" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#e8720c"/>
+            <stop offset="1" stop-color="#f0b255"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" stroke="currentColor" stroke-width="4" fill="none"/>
+        <path d="M32 40a18 10 0 0 1 36 0" stroke="url(#markGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M38 47a12 7 0 0 1 24 0" stroke="url(#markGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M50 66c-6 0-10-4-10-8 0-3 2-5 4-5" stroke="url(#markGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M50 66c6 0 10-4 10-8 0-3-2-5-4-5" stroke="url(#markGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <circle cx="50" cy="54" r="2.4" fill="url(#markGrad)"/>
+      </svg>
+      <span class="brand-word">
+        <strong>KOHIHOT</strong>
+        <span>Roadside Hotels</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Основная навигация">
+      <ul role="list">
+        <li><a href="#product">Продукт</a></li>
+        <li><a href="#booking">Бронирование</a></li>
+        <li><a href="#investors">Инвесторам</a></li>
+        <li><a href="#partners">Владельцам площадок</a></li>
+        <li><a href="#b2b">B2B-клиентам</a></li>
+        <li><a href="#compliance">Регуляторика</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" aria-label="Выбор языка">
+        <a href="../index.html">DE</a>
+        <span class="is-active">RU</span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную тему">
+        <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn--primary">Связаться</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-head">
+    <span class="brand-word"><strong>KOHIHOT</strong><span>Roadside Hotels</span></span>
+    <button id="mobile-nav-close" aria-label="Закрыть меню" style="width:2.5rem;height:2.5rem;border:1px solid var(--color-border);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <ul role="list">
+    <li><a href="#product">Продукт</a></li>
+    <li><a href="#booking">Бронирование</a></li>
+    <li><a href="#investors">Инвесторам</a></li>
+    <li><a href="#partners">Владельцам площадок</a></li>
+    <li><a href="#b2b">B2B-клиентам</a></li>
+    <li><a href="#compliance">Регуляторика</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+  <div class="mobile-nav-foot">
+    <div class="lang-switch" aria-label="Выбор языка">
+      <a href="../index.html">DE</a>
+      <span class="is-active">RU</span>
+    </div>
+    <a href="#contact" class="btn btn--primary">Связаться</a>
+    <a href="mailto:info@kohihot.com" style="font-size:var(--text-sm);color:var(--color-text-muted);">info@kohihot.com</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="../images/hero-night.jpg" alt="Модуль SMART-STOP 24/7 у трассы ночью, освещённые окна, автономная работа без персонала" width="1376" height="768" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <span class="hero-badge"><span class="dot"></span>Работает 24/7 без персонала на площадке</span>
+      <h1>Микро-отель, который <em>никогда не спит</em> —<br/>у любой трассы</h1>
+      <p class="hero-lede">SMART-STOP 24/7 — сеть автономных модульных номеров у автотрасс: бесконтактное заселение, установка за 1–2 дня, доход без гостиничного персонала на площадке.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn--primary">Забронировать номер</a>
+        <a href="#investors" class="btn btn--on-dark">Для инвесторов</a>
+        <a href="#partners" class="btn btn--on-dark">Для владельцев площадок</a>
+        <a href="#b2b" class="btn btn--on-dark">Для B2B-заказчиков</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>1–2 дня</dt><dd>от согласования площадки до запуска модуля</dd></div>
+        <div><dt>24/7</dt><dd>автономная работа без ресепшена</dd></div>
+        <div><dt>200+</dt><dd>модулей — целевой масштаб сети к Фазе 3</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- INTRO / PRODUCT -->
+  <section class="section container--wide container" id="product">
+    <div class="intro">
+      <figure class="intro-media" data-reveal>
+        <img src="../images/module-day.jpg" alt="Модуль SMART-STOP 24/7 днём на парковке у трассы, вид снаружи" width="1376" height="768" loading="lazy" decoding="async" />
+        <figcaption>Единый габарит модуля: 7,25 × 3,00 × 2,80 м</figcaption>
+      </figure>
+      <div class="intro-text" data-reveal>
+        <span class="eyebrow">Продукт</span>
+        <h2>Один каркас — три модели дохода</h2>
+        <p>Каждый модуль SMART-STOP 24/7 собирается на едином шасси и каркасе, но настраивается под задачу площадки: гостиничный номер для дальнобойщиков и туристов, жильё для вахтовых бригад или временный офис на стройплощадке.</p>
+        <p>Мы выступаем как поставщик и оператор бренда — производство ведётся на сертифицированных партнёрских промышленных мощностях в ЕС, что позволяет масштабировать выпуск без привязки к одной площадке.</p>
+        <div class="intro-points">
+          <div class="intro-point">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <div><strong>Бесконтактное заселение</strong><p>Доступ по коду или приложению — без стойки регистрации и дежурного персонала.</p></div>
+          </div>
+          <div class="intro-point">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <div><strong>Модульная скорость</strong><p>Готовые блоки монтируются на подготовленной площадке за 1–2 дня — без капитального строительства.</p></div>
+          </div>
+          <div class="intro-point">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <div><strong>Два уровня комплектации</strong><p>Standard и Premium в одинаковом габарите — гибкость под бюджет проекта и локацию.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section booking" id="booking">
+    <div class="container--wide container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Бронирование</span>
+        <h2>Оставьте заявку — подтвердим номер в течение 24 часов</h2>
+        <p>Выберите даты и тип номера — рассчитаем ориентировочную стоимость сразу. Мы свяжемся, чтобы подтвердить доступность модуля на нужной площадке.</p>
+      </div>
+      <div class="booking-panel" data-reveal>
+        <form id="booking-form" class="booking-form" novalidate>
+          <div class="booking-grid">
+            <div class="field">
+              <label for="checkin">Заезд</label>
+              <input type="date" id="checkin" name="checkin" required />
+            </div>
+            <div class="field">
+              <label for="checkout">Выезд</label>
+              <input type="date" id="checkout" name="checkout" required />
+            </div>
+            <div class="field">
+              <label for="guests">Гостей</label>
+              <select id="guests" name="guests">
+                <option value="1">1 гость</option>
+                <option value="2" selected>2 гостя</option>
+                <option value="3">3 гостя</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="room-type">Тип номера</label>
+              <select id="room-type" name="roomType">
+                <option value="standard" data-rate="80">Standard — от €80 / ночь</option>
+                <option value="premium" data-rate="105">Premium — от €105 / ночь</option>
+              </select>
+            </div>
+          </div>
+          <div class="booking-grid">
+            <div class="field">
+              <label for="guest-name">Имя</label>
+              <input type="text" id="guest-name" name="name" required placeholder="Ваше имя" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="guest-email">Email</label>
+              <input type="email" id="guest-email" name="email" required placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="guest-phone">Телефон</label>
+              <input type="tel" id="guest-phone" name="phone" placeholder="+49 ..." autocomplete="tel" />
+            </div>
+          </div>
+          <div class="booking-summary">
+            <div class="booking-summary-item">
+              <span>Ночей</span>
+              <strong id="summary-nights">—</strong>
+            </div>
+            <div class="booking-summary-item">
+              <span>Оценка стоимости</span>
+              <strong id="summary-total">—</strong>
+            </div>
+            <button type="submit" class="btn btn--primary" id="booking-submit">Отправить заявку</button>
+          </div>
+          <p class="booking-note" id="booking-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTORS -->
+  <section class="section container--wide container" id="investors">
+    <div class="section-head section-head--wide">
+      <span class="eyebrow">Раздел 01</span>
+      <h2>Инвесторам</h2>
+      <p>Понятная unit-экономика на один модуль и прозрачная модель распределения дохода — прежде чем масштабировать сеть на десятки площадок.</p>
+    </div>
+
+    <div class="audience-row" data-reveal>
+      <div class="audience-copy">
+        <div class="audience-num">01 / Экономика модуля</div>
+        <h3>От 13 до 42 месяцев окупаемости — в зависимости от загрузки</h3>
+        <p>Модуль Dual Comfort: CAPEX ≈ €38,000 (производство, оснащение, доставка и подключение). Три сценария вместо единого ROI показывают чувствительность модели к загрузке и ADR.</p>
+        <ul role="list">
+          <li>Conservative: загрузка 50%, ADR €75 → payback 34–42 мес.</li>
+          <li>Base: загрузка 60–65%, ADR €85–95 → payback 17–24 мес.</li>
+          <li>Upside: загрузка 65–75%, ADR €95–110 → payback 13–17 мес.</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost">Запросить расчётную модель</a>
+      </div>
+      <div class="audience-visual">
+        <div class="kpi"><strong>13–17</strong><span>месяцев payback в Upside-сценарии при загрузке 65–75%</span></div>
+        <div class="divider"></div>
+        <ul class="mini-list" role="list">
+          <li><span>CAPEX на модуль Dual Comfort</span><b>≈ €38,000</b></li>
+          <li><span>Сценарий Base, ADR</span><b>€85–95</b></li>
+          <li><span>Сценарий Base, загрузка</span><b>60–65%</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="audience-row reverse" data-reveal>
+      <div class="audience-visual">
+        <div class="kpi"><strong>80–90%</strong><span>от NOI получает инвестор до окупаемости капитала</span></div>
+        <div class="divider"></div>
+        <ul class="mini-list" role="list">
+          <li><span>Management fee оператора</span><b>7–10% от выручки</b></li>
+          <li><span>Performance fee оператора</span><b>10–15% от NOI</b></li>
+          <li><span>После окупаемости капитала</span><b>85–90% NOI инвестору</b></li>
+        </ul>
+      </div>
+      <div class="audience-copy">
+        <div class="audience-num">02 / Распределение дохода</div>
+        <h3>Оператор зарабатывает на результате, а не на обороте</h3>
+        <p>Комиссия оператора привязана к management fee от выручки размещения и performance fee от NOI — совпадение интересов с инвестором на всех этапах цикла.</p>
+        <ul role="list">
+          <li>Investor получает 80–90% от NOI до окупаемости капитала или согласованного preferred return.</li>
+          <li>После покрытия OPEX инвестор получает 85–90% от NOI.</li>
+          <li>Отчётность по загрузке, ADR и выручке — на регулярной основе.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="audience-row" data-reveal>
+      <div class="audience-copy">
+        <div class="audience-num">03 / План развёртывания</div>
+        <h3>От пилота на 2 модуля до сети из 200+</h3>
+        <p>Три фазы, каждая — с точками проверки гипотез до перехода к следующему масштабу.</p>
+        <ul role="list">
+          <li>Фаза 1 — Proof of Concept: 2 модуля, проверка загрузки, ADR, клининга, PMS и доступа.</li>
+          <li>Фаза 2 — расширение конфигураций и первые внешние площадки.</li>
+          <li>Фаза 3 — Site Network: 3–5 площадок в Баварии, 12–20 модулей, долгосрочные договоры, масштаб до 200+ модулей.</li>
+        </ul>
+      </div>
+      <div class="audience-visual">
+        <div class="kpi"><strong>5–8%</strong><span>скидка на модули уже при заказе от 10 штук</span></div>
+        <div class="divider"></div>
+        <ul class="mini-list" role="list">
+          <li><span>От 10 модулей</span><b>−5,0% CAPEX</b></li>
+          <li><span>От 50 модулей</span><b>−7,5% CAPEX</b></li>
+          <li><span>От 100 модулей</span><b>−10,0% CAPEX</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING / AUTONOMY -->
+  <section class="engineering section">
+    <div class="container">
+      <div class="engineering-grid">
+        <figure class="engineering-media" data-reveal>
+          <img src="../images/interior-room.jpg" alt="Интерьер номера модуля SMART-STOP 24/7 — компактная кровать и деревянная отделка" width="1536" height="1024" loading="lazy" decoding="async" />
+        </figure>
+        <div data-reveal>
+          <span class="eyebrow">Инженерия и автономность</span>
+          <h2>Работает без внешней инфраструктуры</h2>
+          <div class="engineering-list">
+            <div class="engineering-item">
+              <span class="idx">01</span>
+              <div><strong>Премиальная теплоизоляция</strong><p>Стена класса Premium (210–220 мм, включая 150 мм базальтовой минеральной ваты) превышает нормативные требования к энергоэффективности малых зданий.</p></div>
+            </div>
+            <div class="engineering-item">
+              <span class="idx">02</span>
+              <div><strong>Рекуперация тепла сточной воды</strong><p>Снижает затраты на горячее водоснабжение на 30–45% без насосов и дополнительной электроники.</p></div>
+            </div>
+            <div class="engineering-item">
+              <span class="idx">03</span>
+              <div><strong>Встроенная стирально-сушильная машина</strong><p>Автономность гостя в каждом номере — без внешней прачечной инфраструктуры.</p></div>
+            </div>
+            <div class="engineering-item">
+              <span class="idx">04</span>
+              <div><strong>Опциональные пакеты автономности</strong><p>От базового пакета до полной рециркуляции воды (снижение расхода до 80%) — для площадок с неполными подключениями к сетям.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITE PARTNERS -->
+  <section class="section container--wide container" id="partners">
+    <div class="section-head section-head--wide">
+      <span class="eyebrow">Раздел 02</span>
+      <h2>Владельцам площадок</h2>
+      <p>Дополнительный доход с уже существующей земли у трассы — без капитальных затрат на строительство и без найма гостиничного персонала.</p>
+    </div>
+
+    <div class="audience-row" data-reveal>
+      <div class="audience-copy">
+        <div class="audience-num">01 / Модель партнёрства</div>
+        <h3>Вы предоставляете участок — мы предоставляем модули</h3>
+        <p>Владелец АЗС, Autohof или парковки предоставляет участок и доступ к инженерным сетям. KOHIHOT производит, устанавливает и обслуживает модули, включая клининг и бесконтактное заселение гостей.</p>
+        <ul role="list">
+          <li>Фиксированная аренда: €250–400 за модуль в месяц.</li>
+          <li>Плюс доля от выручки размещения: 5–8% от Net Accommodation Revenue.</li>
+          <li>Рост трафика в магазин, кафе и на заправку за счёт гостей модулей.</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost">Обсудить площадку</a>
+      </div>
+      <div class="audience-visual">
+        <div class="kpi"><strong>€1,000–1,600</strong><span>фиксированной аренды в месяц с кластера из 4 модулей</span></div>
+        <div class="divider"></div>
+        <ul class="mini-list" role="list">
+          <li><span>Аренда за модуль</span><b>€250–400 / мес.</b></li>
+          <li><span>Доля от выручки</span><b>5–8% Net Revenue</b></li>
+          <li><span>CAPEX владельца площадки</span><b>€0</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="audience-row reverse" data-reveal>
+      <div class="audience-visual">
+        <div class="kpi"><strong>1–2 дня</strong><span>от готовности площадки до запуска модулей</span></div>
+        <div class="divider"></div>
+        <ul class="mini-list" role="list">
+          <li><span>Break option</span><b>после 12 мес. пилота, если загрузка ниже 45%</b></li>
+          <li><span>Право на расширение</span><b>при загрузке выше 60%</b></li>
+        </ul>
+      </div>
+      <div class="audience-copy">
+        <div class="audience-num">02 / Условия и защита сделки</div>
+        <h3>Гибкие условия без долгосрочного риска</h3>
+        <p>Пилот начинается с 1–2 модулей. Договор предусматривает понятные условия выхода и расширения — риск не переносится на владельца площадки.</p>
+        <ul role="list">
+          <li>Установка пилотных модулей и запуск за 1–2 дня после готовности подключений.</li>
+          <li>Регулярная отчётность по загрузке и выручке.</li>
+          <li>Break option через 12 месяцев, если загрузка ниже 45% несмотря на маркетинг.</li>
+          <li>Право на расширение кластера при устойчивой загрузке выше 60%.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B -->
+  <section class="section container--wide container" id="b2b">
+    <div class="section-head section-head--wide">
+      <span class="eyebrow">Раздел 03</span>
+      <h2>B2B-заказчикам</h2>
+      <p>Временное жильё и рабочее пространство для вахтовых бригад, инженеров и строительных проектов — быстрее и дешевле, чем аренда гостиничных блоков или строительных бытовок.</p>
+    </div>
+
+    <div class="audience-row" data-reveal>
+      <div class="audience-copy">
+        <div class="audience-num">01 / Конфигурации</div>
+        <h3>От жилого модуля до совмещённого офиса</h3>
+        <p>Тот же габарит 7,25 × 3,00 × 2,80 м настраивается под задачу проекта — без изменения каркаса и логистики монтажа.</p>
+        <ul role="list">
+          <li>B2B Crew / Dual Comfort — жильё для бригад и инженеров.</li>
+          <li>Büro & Living (50/50) — 50% рабочее пространство, 50% жилая зона: работа и жильё в одном модуле.</li>
+          <li>Single-3 — компактные одноместные номера с санузлом.</li>
+          <li>Опционально: Laundry Hub для кластеров модулей.</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost">Запросить конфигурацию</a>
+      </div>
+      <div class="audience-visual">
+        <div class="kpi"><strong>€2,500–4,000</strong><span>аренда модуля в месяц в зависимости от конфигурации</span></div>
+        <div class="divider"></div>
+        <ul class="mini-list" role="list">
+          <li><span>Dual Comfort / B2B Crew</span><b>€2,500–3,500 / мес.</b></li>
+          <li><span>Büro & Living (50/50)</span><b>€2,800–4,000 / мес.</b></li>
+          <li><span>Срок аренды</span><b>12–36 месяцев</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="audience-row reverse" data-reveal>
+      <div class="audience-visual">
+        <div class="kpi"><strong>1–2 дня</strong><span>монтаж и передача в эксплуатацию после согласования площадки</span></div>
+        <div class="divider"></div>
+        <ul class="mini-list" role="list">
+          <li><span>Шаг 1</span><b>Согласование площадки и подключений</b></li>
+          <li><span>Шаг 2</span><b>Выбор конфигурации модулей</b></li>
+          <li><span>Шаг 3</span><b>Установка (1–2 дня)</b></li>
+        </ul>
+      </div>
+      <div class="audience-copy">
+        <div class="audience-num">02 / Как это работает</div>
+        <h3>Без капитального строительства и долгих согласований</h3>
+        <p>Модули устанавливаются на подготовленной площадке без фундаментных работ — это расширяет число локаций, готовых принять модули, не дожидаясь подведения постоянных коммуникаций.</p>
+        <ul role="list">
+          <li>Согласование площадки и доступных подключений.</li>
+          <li>Выбор конфигурации: B2B Crew, Büro & Living, при необходимости Laundry Hub.</li>
+          <li>Установка модулей (1–2 дня) и передача в эксплуатацию.</li>
+          <li>Аренда на 12–36 месяцев с обслуживанием на нашей стороне.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLIANCE / TRUST -->
+  <section class="section container--wide container" id="compliance">
+    <div class="trust" data-reveal>
+      <div class="trust-lede">
+        <span class="eyebrow">Регуляторная защита</span>
+        <h2>Согласование по типовой, а не экспериментальной процедуре</h2>
+        <p>Формат модулей заранее спроектирован под немецкое строительное и энергетическое регулирование — это снижает риск отказа и сроки на этапе разрешений.</p>
+      </div>
+      <div class="trust-card">
+        <h4>BayBO — временные строения</h4>
+        <p>Модули классифицируются как временные bauliche Anlagen по земельным строительным нормам (например, BayBO в Баварии) — процедура согласования типовая, применяемая к аналогичным временным конструкциям.</p>
+      </div>
+      <div class="trust-card">
+        <h4>GEG §104 — энергоэффективность</h4>
+        <p>Премиальная стена (150 мм базальтовой изоляции) превышает нормативные U-значения по Gebäudeenergiegesetz для малых зданий — без дополнительных инженерных мер.</p>
+      </div>
+      <div class="trust-card">
+        <h4>Порог 30 коек</h4>
+        <p>Компактный формат кластера (до 14 мест) остаётся ниже порога Beherbergungsstättenverordnung (свыше 30 коек) — упрощённое согласование в местном Bauamt.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section container--wide container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Планировки</span>
+      <h2>Единый каркас, разное наполнение</h2>
+      <p>Инженерные планы демонстрируют, как один и тот же габарит модуля адаптируется под разные форматы номеров.</p>
+    </div>
+    <div class="gallery-grid" data-reveal>
+      <figure class="span-2 row-2">
+        <img src="../images/floorplan-3bed-a.jpg" alt="Инженерный план модуля, вариант с тремя спальными местами" loading="lazy" decoding="async" />
+        <figcaption>Вариант 3 спальных места</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/floorplan-3bed-b.jpg" alt="Инженерный план модуля, детализация санузла и зоны хранения" loading="lazy" decoding="async" />
+        <figcaption>Санузел и хранение</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/floorplan-double-a.jpg" alt="Инженерный план модуля, вариант с двумя комнатами, спальным местом и детской кроваткой" loading="lazy" decoding="async" />
+        <figcaption>Двойной номер + детская кроватка</figcaption>
+      </figure>
+      <figure class="span-2">
+        <img src="../images/floorplan-double-b.jpg" alt="Инженерный план модуля, вариант с двухъярусной кроватью" loading="lazy" decoding="async" />
+        <figcaption>Двухъярусное спальное место</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section class="section container--wide container" id="contact">
+    <div class="cta" data-reveal>
+      <div>
+        <span class="eyebrow">Свяжитесь с нами</span>
+        <h2>Обсудим ваш формат — инвестиции, площадку или B2B-конфигурацию</h2>
+        <p>Отправьте запрос — мы вернёмся с расчётной моделью, конфигурацией модуля или условиями партнёрства в зависимости от вашей задачи.</p>
+      </div>
+      <div class="cta-actions">
+        <div class="cta-contact">
+          <span>Email</span>
+          <a href="mailto:info@kohihot.com">info@kohihot.com</a>
+        </div>
+        <div class="cta-contact">
+          <span>Сайт</span>
+          <a href="https://kohihot.com" target="_blank" rel="noopener noreferrer">kohihot.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-word"><strong>KOHIHOT</strong><span>Roadside Hotels</span></span>
+        <p>SMART-STOP 24/7 — сеть автономных модульных микро-отелей у автотрасс. Единый каркас, три модели дохода: гостиничное размещение, аренда владельцам площадок, B2B-конфигурации.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Продукт</h5>
+        <ul role="list">
+          <li><a href="#product">Как это работает</a></li>
+          <li><a href="#compliance">Регуляторика</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Аудитории</h5>
+        <ul role="list">
+          <li><a href="#investors">Инвесторам</a></li>
+          <li><a href="#partners">Владельцам площадок</a></li>
+          <li><a href="#b2b">B2B-заказчикам</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Контакты</h5>
+        <ul role="list">
+          <li><a href="mailto:info@kohihot.com">info@kohihot.com</a></li>
+          <li><a href="https://kohihot.com" target="_blank" rel="noopener noreferrer">kohihot.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KOHIHOT. Все права защищены.</span>
+      <span>SMART-STOP 24/7 — сеть модульных придорожных отелей</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const iconSun = document.getElementById('icon-sun');
+  const iconMoon = document.getElementById('icon-moon');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    iconSun.style.display = theme === 'dark' ? 'none' : 'block';
+    iconMoon.style.display = theme === 'dark' ? 'block' : 'none';
+  }
+  let currentTheme = 'light';
+  themeToggle.addEventListener('click', () => {
+    currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+    applyTheme(currentTheme);
+  });
+
+  // Mobile nav
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const mobileNavClose = document.getElementById('mobile-nav-close');
+  navToggle.addEventListener('click', () => {
+    mobileNav.classList.add('is-open');
+    navToggle.setAttribute('aria-expanded', 'true');
+  });
+  mobileNavClose.addEventListener('click', () => {
+    mobileNav.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+  mobileNav.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => mobileNav.classList.remove('is-open'))
+  );
+
+  // Header hide-on-scroll
+  const header = document.getElementById('site-header');
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 8);
+    if (y > lastY && y > 120) header.classList.add('is-hidden');
+    else header.classList.remove('is-hidden');
+    lastY = y;
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  revealEls.forEach((el) => io.observe(el));
+
+  // Booking widget
+  (function () {
+    const form = document.getElementById('booking-form');
+    if (!form) return;
+    const checkin = document.getElementById('checkin');
+    const checkout = document.getElementById('checkout');
+    const roomType = document.getElementById('room-type');
+    const nightsOut = document.getElementById('summary-nights');
+    const totalOut = document.getElementById('summary-total');
+    const status = document.getElementById('booking-status');
+    const submitBtn = document.getElementById('booking-submit');
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const toISO = (d) => d.toISOString().slice(0, 10);
+    checkin.min = toISO(today);
+    const inThreeDays = new Date(today);
+    inThreeDays.setDate(today.getDate() + 1);
+    checkout.min = toISO(inThreeDays);
+
+    function recalc() {
+      const inDate = checkin.value ? new Date(checkin.value) : null;
+      const outDate = checkout.value ? new Date(checkout.value) : null;
+      if (!inDate || !outDate || outDate <= inDate) {
+        nightsOut.textContent = '—';
+        totalOut.textContent = '—';
+        return null;
+      }
+      const nights = Math.round((outDate - inDate) / 86400000);
+      const rate = Number(roomType.selectedOptions[0].dataset.rate || 0);
+      const total = nights * rate;
+      nightsOut.textContent = nights + (nights === 1 ? ' ночь' : ' ночи');
+      totalOut.textContent = 'от €' + total.toLocaleString('ru-RU');
+      return { nights, total, rate };
+    }
+
+    checkin.addEventListener('change', () => {
+      if (checkin.value) {
+        const next = new Date(checkin.value);
+        next.setDate(next.getDate() + 1);
+        checkout.min = toISO(next);
+        if (checkout.value && new Date(checkout.value) <= new Date(checkin.value)) {
+          checkout.value = toISO(next);
+        }
+      }
+      recalc();
+    });
+    checkout.addEventListener('change', recalc);
+    roomType.addEventListener('change', recalc);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const summary = recalc();
+      if (!summary) {
+        status.textContent = 'Проверьте даты заезда и выезда.';
+        status.style.color = 'var(--color-error)';
+        return;
+      }
+      const payload = {
+        checkin: checkin.value,
+        checkout: checkout.value,
+        nights: summary.nights,
+        guests: document.getElementById('guests').value,
+        roomType: roomType.value,
+        estimatedTotal: summary.total,
+        name: document.getElementById('guest-name').value.trim(),
+        email: document.getElementById('guest-email').value.trim(),
+        phone: document.getElementById('guest-phone').value.trim(),
+      };
+      if (!payload.name || !payload.email) {
+        status.textContent = 'Укажите имя и email для связи.';
+        status.style.color = 'var(--color-error)';
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправляем…';
+      status.style.color = 'var(--color-text-muted)';
+      status.textContent = '';
+      try {
+        const res = await fetch('/api/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('bad status');
+        status.style.color = 'var(--color-success)';
+        status.textContent = 'Заявка отправлена! Мы свяжемся с вами в течение 24 часов для подтверждения.';
+        form.reset();
+        nightsOut.textContent = '—';
+        totalOut.textContent = '—';
+      } catch (err) {
+        status.style.color = 'var(--color-error)';
+        status.textContent = 'Не удалось отправить заявку онлайн. Напишите нам на info@kohihot.com — мы подтвердим бронь вручную.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Отправить заявку';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
