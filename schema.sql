@@ -17,3 +17,20 @@ CREATE TABLE IF NOT EXISTS bookings (
 );
 
 CREATE INDEX IF NOT EXISTS idx_bookings_created_at ON bookings (created_at);
+
+-- Цены на номера: 2 класса модулей (standard/premium) x 3 типа номеров (single/double/family)
+CREATE TABLE IF NOT EXISTS room_prices (
+  id TEXT PRIMARY KEY,              -- '{module_class}_{room_type}', напр. 'standard_single'
+  module_class TEXT NOT NULL,       -- 'standard' | 'premium'
+  room_type TEXT NOT NULL,          -- 'single' | 'double' | 'family'
+  price_eur INTEGER NOT NULL,       -- цена за ночь, EUR
+  updated_at TEXT NOT NULL
+);
+
+INSERT OR IGNORE INTO room_prices (id, module_class, room_type, price_eur, updated_at) VALUES
+  ('standard_single', 'standard', 'single', 65, '2026-08-01T00:00:00Z'),
+  ('standard_double', 'standard', 'double', 80, '2026-08-01T00:00:00Z'),
+  ('standard_family', 'standard', 'family', 95, '2026-08-01T00:00:00Z'),
+  ('premium_single',  'premium',  'single', 85, '2026-08-01T00:00:00Z'),
+  ('premium_double',  'premium',  'double', 105, '2026-08-01T00:00:00Z'),
+  ('premium_family',  'premium',  'family', 125, '2026-08-01T00:00:00Z');

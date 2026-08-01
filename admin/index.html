@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>KOHIHOT — Управление ценами</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,4 93,27 93,73 50,96 7,73 7,27%22 fill=%22%230f2438%22/></svg>" />
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,650,500&f[]=satoshi@400,500,600,700&display=swap" />
+
+<link rel="stylesheet" href="../base.css" />
+<link rel="stylesheet" href="../style.css" />
+<style>
+  body { background: var(--color-surface-2); }
+  .admin-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-10) var(--space-5) var(--space-24);
+  }
+  .admin-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+  }
+  .admin-header svg { width: 36px; height: 36px; color: var(--color-navy); }
+  .admin-header h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-navy);
+  }
+  [data-theme='dark'] .admin-header h1 { color: var(--color-text); }
+  .admin-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: clamp(var(--space-6), 4vw, var(--space-8));
+    box-shadow: var(--shadow-md);
+    margin-bottom: var(--space-6);
+  }
+  .admin-card h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    margin-bottom: var(--space-2);
+  }
+  .admin-card p.hint {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-5);
+  }
+  .token-row { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  .token-row input {
+    flex: 1;
+    min-width: 220px;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-family: var(--font-body);
+  }
+  .token-row input:focus-visible { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent); }
+  .class-group { margin-bottom: var(--space-6); }
+  .class-group:last-child { margin-bottom: 0; }
+  .class-group h3 {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-primary);
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+  }
+  .price-row + .price-row { border-top: 1px solid var(--color-divider); }
+  .price-row label { font-size: var(--text-sm); color: var(--color-text); }
+  .price-row label span { display: block; font-size: var(--text-xs); color: var(--color-text-muted); margin-top: 2px; }
+  .price-input-wrap { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+  .price-input-wrap span { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .price-input-wrap input {
+    width: 90px;
+    min-height: 40px;
+    padding: 0 var(--space-3);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-family: var(--font-body);
+    text-align: right;
+  }
+  .price-input-wrap input:focus-visible { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 18%, transparent); }
+  .admin-actions { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-6); flex-wrap: wrap; }
+  .admin-note { font-size: var(--text-sm); min-height: 1.2em; }
+  .admin-note.ok { color: var(--color-success); }
+  .admin-note.err { color: var(--color-error); }
+  fieldset { border: none; }
+  fieldset[disabled] { opacity: 0.55; pointer-events: none; }
+  .back-link { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-6); }
+</style>
+</head>
+<body>
+
+<div class="admin-wrap">
+  <a href="../" class="back-link">← На сайт KOHIHOT</a>
+  <div class="admin-header">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <polygon points="50,4 93,27 93,73 50,96 7,73 7,27" stroke="currentColor" stroke-width="4" fill="none"/>
+      <path d="M32 40a18 10 0 0 1 36 0" stroke="#e8720c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      <path d="M38 47a12 7 0 0 1 24 0" stroke="#e8720c" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h1>Управление ценами на номера</h1>
+  </div>
+
+  <div class="admin-card">
+    <h2>Доступ</h2>
+    <p class="hint">Введите ADMIN_TOKEN (задан в Cloudflare Pages → Settings → Environment variables). Токен сохраняется только в этом браузере.</p>
+    <div class="token-row">
+      <input type="password" id="token-input" placeholder="Admin токен" autocomplete="off" />
+      <button type="button" class="btn btn--primary" id="token-save">Войти</button>
+    </div>
+    <p class="admin-note" id="token-status"></p>
+  </div>
+
+  <fieldset id="prices-fieldset" disabled>
+    <div class="admin-card">
+      <h2>Цены за ночь (EUR)</h2>
+      <p class="hint">2 класса модулей × 3 типа номеров. Изменения применяются сразу после сохранения — сайт получает актуальные цены при следующей загрузке страницы.</p>
+
+      <div class="class-group">
+        <h3>Standard</h3>
+        <div class="price-row">
+          <label for="p-standard_single">Одноместный<span>в модуле на 3 номера</span></label>
+          <div class="price-input-wrap"><span>€</span><input type="number" id="p-standard_single" min="0" step="1" /></div>
+        </div>
+        <div class="price-row">
+          <label for="p-standard_double">Двухместный<span>2 кровати, сдвигаются в одну двуспальную</span></label>
+          <div class="price-input-wrap"><span>€</span><input type="number" id="p-standard_double" min="0" step="1" /></div>
+        </div>
+        <div class="price-row">
+          <label for="p-standard_family">Семейный / трёхместный<span>двухъярусная: внизу двуспальная, наверху односпальная</span></label>
+          <div class="price-input-wrap"><span>€</span><input type="number" id="p-standard_family" min="0" step="1" /></div>
+        </div>
+      </div>
+
+      <div class="class-group">
+        <h3>Premium</h3>
+        <div class="price-row">
+          <label for="p-premium_single">Одноместный<span>в модуле на 3 номера</span></label>
+          <div class="price-input-wrap"><span>€</span><input type="number" id="p-premium_single" min="0" step="1" /></div>
+        </div>
+        <div class="price-row">
+          <label for="p-premium_double">Двухместный<span>2 кровати, сдвигаются в одну двуспальную</span></label>
+          <div class="price-input-wrap"><span>€</span><input type="number" id="p-premium_double" min="0" step="1" /></div>
+        </div>
+        <div class="price-row">
+          <label for="p-premium_family">Семейный / трёхместный<span>двухъярусная: внизу двуспальная, наверху односпальная</span></label>
+          <div class="price-input-wrap"><span>€</span><input type="number" id="p-premium_family" min="0" step="1" /></div>
+        </div>
+      </div>
+
+      <div class="admin-actions">
+        <button type="button" class="btn btn--primary" id="save-btn">Сохранить цены</button>
+        <button type="button" class="btn btn--ghost" id="reload-btn">Обновить из базы</button>
+      </div>
+      <p class="admin-note" id="save-status"></p>
+    </div>
+  </fieldset>
+</div>
+
+<script>
+  const ids = ['standard_single', 'standard_double', 'standard_family', 'premium_single', 'premium_double', 'premium_family'];
+  const tokenInput = document.getElementById('token-input');
+  const tokenStatus = document.getElementById('token-status');
+  const fieldset = document.getElementById('prices-fieldset');
+  const saveStatus = document.getElementById('save-status');
+
+  const savedToken = localStorage.getItem('kohihot_admin_token');
+  if (savedToken) {
+    tokenInput.value = savedToken;
+    unlock(savedToken);
+  }
+
+  document.getElementById('token-save').addEventListener('click', () => {
+    const t = tokenInput.value.trim();
+    if (!t) return;
+    localStorage.setItem('kohihot_admin_token', t);
+    unlock(t);
+  });
+
+  async function unlock(token) {
+    tokenStatus.textContent = 'Проверка…';
+    tokenStatus.className = 'admin-note';
+    await loadPrices();
+    fieldset.disabled = false;
+    tokenStatus.textContent = 'Доступ открыт.';
+    tokenStatus.className = 'admin-note ok';
+  }
+
+  async function loadPrices() {
+    try {
+      const res = await fetch('/api/prices');
+      const data = await res.json();
+      (data.prices || []).forEach((p) => {
+        const el = document.getElementById('p-' + p.id);
+        if (el) el.value = p.price_eur;
+      });
+    } catch (err) {
+      saveStatus.textContent = 'Не удалось загрузить текущие цены.';
+      saveStatus.className = 'admin-note err';
+    }
+  }
+
+  document.getElementById('reload-btn').addEventListener('click', loadPrices);
+
+  document.getElementById('save-btn').addEventListener('click', async () => {
+    const token = localStorage.getItem('kohihot_admin_token') || '';
+    const prices = ids.map((id) => ({ id, price_eur: Number(document.getElementById('p-' + id).value) }));
+
+    if (prices.some((p) => !Number.isFinite(p.price_eur) || p.price_eur < 0)) {
+      saveStatus.textContent = 'Проверьте значения — должны быть положительными числами.';
+      saveStatus.className = 'admin-note err';
+      return;
+    }
+
+    saveStatus.textContent = 'Сохраняем…';
+    saveStatus.className = 'admin-note';
+    try {
+      const res = await fetch('/api/prices', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + token,
+        },
+        body: JSON.stringify({ prices }),
+      });
+      if (res.status === 401) {
+        saveStatus.textContent = 'Неверный токен. Введите правильный ADMIN_TOKEN выше.';
+        saveStatus.className = 'admin-note err';
+        fieldset.disabled = true;
+        return;
+      }
+      if (!res.ok) throw new Error('bad status');
+      saveStatus.textContent = 'Цены сохранены и уже применяются на сайте.';
+      saveStatus.className = 'admin-note ok';
+    } catch (err) {
+      saveStatus.textContent = 'Ошибка сохранения. Попробуйте ещё раз.';
+      saveStatus.className = 'admin-note err';
+    }
+  });
+</script>
+
+</body>
+</html>

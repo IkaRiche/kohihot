@@ -100,7 +100,8 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-media">
-      <img src="./images/hero-night.jpg" alt="SMART-STOP-24/7-Modul nachts an einer Fernstraße, beleuchtete Fenster, autonomer Betrieb ohne Personal" width="1376" height="768" fetchpriority="high" />
+      <img class="hero-img hero-img--day" src="./images/hero-day.jpg" alt="SMART-STOP-24/7-Modul tagsüber an einer Fernstraße, sonniger Tag, autonomer Betrieb ohne Personal" width="1600" height="893" fetchpriority="high" />
+      <img class="hero-img hero-img--night" src="./images/hero-night.jpg" alt="SMART-STOP-24/7-Modul nachts an einer Fernstraße, beleuchtete Fenster, autonomer Betrieb ohne Personal" width="1376" height="768" />
     </div>
     <div class="container hero-content">
       <span class="hero-badge"><span class="dot"></span>24/7 im Betrieb — ohne Personal vor Ort</span>
@@ -150,6 +151,56 @@
     </div>
   </section>
 
+  <!-- ROOM TYPES -->
+  <section class="section container--wide container" id="room-types">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Zimmertypen</span>
+      <h2>Drei Zimmertypen — für jede Reisesituation</h2>
+      <p>Jeder Zimmertyp ist in Standard- und Premium-Ausstattung verfügbar. Gleiches Chassis, unterschiedliche Konfiguration für Solo-Reisende, Paare und Familien.</p>
+    </div>
+    <div class="room-types-grid" data-reveal>
+      <article class="room-card">
+        <figure class="room-card-media">
+          <img src="./images/room-single.jpg" alt="Einzelzimmer im SMART-STOP-24/7-Modul — helles Bett am Fenster" width="1400" height="1045" loading="lazy" decoding="async" />
+        </figure>
+        <div class="room-card-body">
+          <h3>Einzelzimmer</h3>
+          <p>Kompaktes Zimmer für Solo-Reisende in einem Modul mit drei separaten Einzelzimmern — jedes mit eigenem Zugang und eigenem Bad.</p>
+          <div class="room-card-tags">
+            <span>1 Gast</span>
+            <span>3 Zimmer pro Modul</span>
+          </div>
+        </div>
+      </article>
+      <article class="room-card">
+        <figure class="room-card-media">
+          <img src="./images/room-double.jpg" alt="Doppelzimmer im SMART-STOP-24/7-Modul — zwei zusammengeschobene Betten" width="1400" height="1045" loading="lazy" decoding="async" />
+        </figure>
+        <div class="room-card-body">
+          <h3>Doppelzimmer</h3>
+          <p>Zwei Einzelbetten, die sich bei Bedarf zu einem Doppelbett zusammenschieben lassen — flexibel für Paare oder zwei Reisende, die getrennt schlafen möchten.</p>
+          <div class="room-card-tags">
+            <span>2 Gäste</span>
+            <span>flexible Bettenkonfiguration</span>
+          </div>
+        </div>
+      </article>
+      <article class="room-card">
+        <figure class="room-card-media">
+          <img src="./images/room-family.jpg" alt="Familienzimmer im SMART-STOP-24/7-Modul — Etagenbett mit Doppelbett unten" width="1400" height="1045" loading="lazy" decoding="async" />
+        </figure>
+        <div class="room-card-body">
+          <h3>Familienzimmer / Dreibettzimmer</h3>
+          <p>Etagenbett-Konfiguration: unten ein Doppelbett, oben ein Einzelbett. Ideal für Familien mit Kind oder zwei Kollegen, die sich ein Zimmer teilen.</p>
+          <div class="room-card-tags">
+            <span>bis 3 Gäste</span>
+            <span>Etagenbett</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- BOOKING -->
   <section class="section booking" id="booking">
     <div class="container--wide container">
@@ -170,6 +221,23 @@
               <input type="date" id="checkout" name="checkout" required />
             </div>
             <div class="field">
+              <label for="module-class">Modulklasse</label>
+              <select id="module-class" name="moduleClass">
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="room-type">Zimmertyp</label>
+              <select id="room-type" name="roomType">
+                <option value="single">Einzelzimmer</option>
+                <option value="double" selected>Doppelzimmer</option>
+                <option value="family">Familienzimmer</option>
+              </select>
+            </div>
+          </div>
+          <div class="booking-grid">
+            <div class="field">
               <label for="guests">Gäste</label>
               <select id="guests" name="guests">
                 <option value="1">1 Gast</option>
@@ -177,15 +245,6 @@
                 <option value="3">3 Gäste</option>
               </select>
             </div>
-            <div class="field">
-              <label for="room-type">Zimmertyp</label>
-              <select id="room-type" name="roomType">
-                <option value="standard" data-rate="80">Standard — ab €80 / Nacht</option>
-                <option value="premium" data-rate="105">Premium — ab €105 / Nacht</option>
-              </select>
-            </div>
-          </div>
-          <div class="booking-grid">
             <div class="field">
               <label for="guest-name">Name</label>
               <input type="text" id="guest-name" name="name" required placeholder="Ihr Name" autocomplete="name" />
@@ -611,11 +670,24 @@
     if (!form) return;
     const checkin = document.getElementById('checkin');
     const checkout = document.getElementById('checkout');
+    const moduleClass = document.getElementById('module-class');
     const roomType = document.getElementById('room-type');
     const nightsOut = document.getElementById('summary-nights');
     const totalOut = document.getElementById('summary-total');
     const status = document.getElementById('booking-status');
     const submitBtn = document.getElementById('booking-submit');
+
+    let priceMap = {
+      standard_single: 65, standard_double: 80, standard_family: 95,
+      premium_single: 85, premium_double: 105, premium_family: 125,
+    };
+    fetch('/api/prices')
+      .then((r) => r.json())
+      .then((data) => {
+        (data.prices || []).forEach((p) => { priceMap[p.id] = p.price_eur; });
+        recalc();
+      })
+      .catch(() => {});
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -624,6 +696,11 @@
     const inThreeDays = new Date(today);
     inThreeDays.setDate(today.getDate() + 1);
     checkout.min = toISO(inThreeDays);
+
+    function currentRate() {
+      const key = moduleClass.value + '_' + roomType.value;
+      return Number(priceMap[key] || 0);
+    }
 
     function recalc() {
       const inDate = checkin.value ? new Date(checkin.value) : null;
@@ -634,7 +711,7 @@
         return null;
       }
       const nights = Math.round((outDate - inDate) / 86400000);
-      const rate = Number(roomType.selectedOptions[0].dataset.rate || 0);
+      const rate = currentRate();
       const total = nights * rate;
       nightsOut.textContent = nights + (nights === 1 ? ' Nacht' : ' Nächte');
       totalOut.textContent = 'ab €' + total.toLocaleString('de-DE');
@@ -653,6 +730,7 @@
       recalc();
     });
     checkout.addEventListener('change', recalc);
+    moduleClass.addEventListener('change', recalc);
     roomType.addEventListener('change', recalc);
 
     form.addEventListener('submit', async (e) => {
@@ -668,7 +746,7 @@
         checkout: checkout.value,
         nights: summary.nights,
         guests: document.getElementById('guests').value,
-        roomType: roomType.value,
+        roomType: moduleClass.value + '_' + roomType.value,
         estimatedTotal: summary.total,
         name: document.getElementById('guest-name').value.trim(),
         email: document.getElementById('guest-email').value.trim(),

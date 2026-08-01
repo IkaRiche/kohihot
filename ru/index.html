@@ -100,7 +100,8 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-media">
-      <img src="../images/hero-night.jpg" alt="Модуль SMART-STOP 24/7 у трассы ночью, освещённые окна, автономная работа без персонала" width="1376" height="768" fetchpriority="high" />
+      <img class="hero-img hero-img--day" src="../images/hero-day.jpg" alt="Модуль SMART-STOP 24/7 у трассы днём, солнечный день, автономная работа без персонала" width="1600" height="893" fetchpriority="high" />
+      <img class="hero-img hero-img--night" src="../images/hero-night.jpg" alt="Модуль SMART-STOP 24/7 у трассы ночью, освещённые окна, автономная работа без персонала" width="1376" height="768" />
     </div>
     <div class="container hero-content">
       <span class="hero-badge"><span class="dot"></span>Работает 24/7 без персонала на площадке</span>
@@ -150,6 +151,56 @@
     </div>
   </section>
 
+  <!-- ROOM TYPES -->
+  <section class="section container--wide container" id="room-types">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Типы номеров</span>
+      <h2>Три типа номеров — под любую поездку</h2>
+      <p>Каждый тип номера доступен в комплектации Standard и Premium. Одно и то же шасси, разная конфигурация для одиночных путешественников, пар и семей.</p>
+    </div>
+    <div class="room-types-grid" data-reveal>
+      <article class="room-card">
+        <figure class="room-card-media">
+          <img src="../images/room-single.jpg" alt="Одноместный номер модуля SMART-STOP 24/7 — светлая кровать у окна" width="1400" height="1045" loading="lazy" decoding="async" />
+        </figure>
+        <div class="room-card-body">
+          <h3>Одноместный номер</h3>
+          <p>Компактный номер для одиночных путешественников в модуле на три отдельных одноместных номера — у каждого свой вход и своя ванная.</p>
+          <div class="room-card-tags">
+            <span>1 гость</span>
+            <span>3 номера в модуле</span>
+          </div>
+        </div>
+      </article>
+      <article class="room-card">
+        <figure class="room-card-media">
+          <img src="../images/room-double.jpg" alt="Двухместный номер модуля SMART-STOP 24/7 — две сдвинутые кровати" width="1400" height="1045" loading="lazy" decoding="async" />
+        </figure>
+        <div class="room-card-body">
+          <h3>Двухместный номер</h3>
+          <p>Две односпальные кровати, которые при необходимости сдвигаются в одну двуспальную — удобно для пар или двух гостей, которые хотят спать раздельно.</p>
+          <div class="room-card-tags">
+            <span>2 гостя</span>
+            <span>гибкая конфигурация кроватей</span>
+          </div>
+        </div>
+      </article>
+      <article class="room-card">
+        <figure class="room-card-media">
+          <img src="../images/room-family.jpg" alt="Семейный номер модуля SMART-STOP 24/7 — двухъярусная кровать с двуспальной нижней" width="1400" height="1045" loading="lazy" decoding="async" />
+        </figure>
+        <div class="room-card-body">
+          <h3>Семейный / трёхместный номер</h3>
+          <p>Двухъярусная кровать: внизу двуспальная, наверху односпальная. Идеально для семьи с ребёнком или двух коллег, которые делят один номер.</p>
+          <div class="room-card-tags">
+            <span>до 3 гостей</span>
+            <span>двухъярусная кровать</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- BOOKING -->
   <section class="section booking" id="booking">
     <div class="container--wide container">
@@ -170,6 +221,23 @@
               <input type="date" id="checkout" name="checkout" required />
             </div>
             <div class="field">
+              <label for="module-class">Класс модуля</label>
+              <select id="module-class" name="moduleClass">
+                <option value="standard">Standard</option>
+                <option value="premium">Premium</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="room-type">Тип номера</label>
+              <select id="room-type" name="roomType">
+                <option value="single">Одноместный</option>
+                <option value="double" selected>Двухместный</option>
+                <option value="family">Семейный</option>
+              </select>
+            </div>
+          </div>
+          <div class="booking-grid">
+            <div class="field">
               <label for="guests">Гостей</label>
               <select id="guests" name="guests">
                 <option value="1">1 гость</option>
@@ -177,15 +245,6 @@
                 <option value="3">3 гостя</option>
               </select>
             </div>
-            <div class="field">
-              <label for="room-type">Тип номера</label>
-              <select id="room-type" name="roomType">
-                <option value="standard" data-rate="80">Standard — от €80 / ночь</option>
-                <option value="premium" data-rate="105">Premium — от €105 / ночь</option>
-              </select>
-            </div>
-          </div>
-          <div class="booking-grid">
             <div class="field">
               <label for="guest-name">Имя</label>
               <input type="text" id="guest-name" name="name" required placeholder="Ваше имя" autocomplete="name" />
@@ -611,11 +670,24 @@
     if (!form) return;
     const checkin = document.getElementById('checkin');
     const checkout = document.getElementById('checkout');
+    const moduleClass = document.getElementById('module-class');
     const roomType = document.getElementById('room-type');
     const nightsOut = document.getElementById('summary-nights');
     const totalOut = document.getElementById('summary-total');
     const status = document.getElementById('booking-status');
     const submitBtn = document.getElementById('booking-submit');
+
+    let priceMap = {
+      standard_single: 65, standard_double: 80, standard_family: 95,
+      premium_single: 85, premium_double: 105, premium_family: 125,
+    };
+    fetch('/api/prices')
+      .then((r) => r.json())
+      .then((data) => {
+        (data.prices || []).forEach((p) => { priceMap[p.id] = p.price_eur; });
+        recalc();
+      })
+      .catch(() => {});
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -624,6 +696,11 @@
     const inThreeDays = new Date(today);
     inThreeDays.setDate(today.getDate() + 1);
     checkout.min = toISO(inThreeDays);
+
+    function currentRate() {
+      const key = moduleClass.value + '_' + roomType.value;
+      return Number(priceMap[key] || 0);
+    }
 
     function recalc() {
       const inDate = checkin.value ? new Date(checkin.value) : null;
@@ -634,7 +711,7 @@
         return null;
       }
       const nights = Math.round((outDate - inDate) / 86400000);
-      const rate = Number(roomType.selectedOptions[0].dataset.rate || 0);
+      const rate = currentRate();
       const total = nights * rate;
       nightsOut.textContent = nights + (nights === 1 ? ' ночь' : ' ночи');
       totalOut.textContent = 'от €' + total.toLocaleString('ru-RU');
@@ -653,6 +730,7 @@
       recalc();
     });
     checkout.addEventListener('change', recalc);
+    moduleClass.addEventListener('change', recalc);
     roomType.addEventListener('change', recalc);
 
     form.addEventListener('submit', async (e) => {
@@ -668,7 +746,7 @@
         checkout: checkout.value,
         nights: summary.nights,
         guests: document.getElementById('guests').value,
-        roomType: roomType.value,
+        roomType: moduleClass.value + '_' + roomType.value,
         estimatedTotal: summary.total,
         name: document.getElementById('guest-name').value.trim(),
         email: document.getElementById('guest-email').value.trim(),
