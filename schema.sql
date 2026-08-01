@@ -34,3 +34,18 @@ INSERT OR IGNORE INTO room_prices (id, module_class, room_type, price_eur, updat
   ('premium_single',  'premium',  'single', 85, '2026-08-01T00:00:00Z'),
   ('premium_double',  'premium',  'double', 105, '2026-08-01T00:00:00Z'),
   ('premium_family',  'premium',  'family', 125, '2026-08-01T00:00:00Z');
+
+-- Заявки из lead-форм (Standortpartner / Investor / B2B)
+CREATE TABLE IF NOT EXISTS leads (
+  id TEXT PRIMARY KEY,
+  type TEXT NOT NULL,          -- 'site' | 'investor' | 'b2b'
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  details TEXT NOT NULL,       -- JSON-строка с полями, специфичными для типа заявки
+  status TEXT NOT NULL DEFAULT 'new',
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_leads_created_at ON leads (created_at);
+CREATE INDEX IF NOT EXISTS idx_leads_type ON leads (type);
