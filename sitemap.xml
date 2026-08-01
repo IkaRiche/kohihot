@@ -5,6 +5,32 @@
   <url>
     <loc>https://kohihot.com/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://kohihot.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://kohihot.com/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
     <lastmod>2026-08-01</lastmod>
@@ -15,6 +41,8 @@
   <url>
     <loc>https://kohihot.com/ru/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
     <lastmod>2026-08-01</lastmod>
@@ -25,6 +53,44 @@
   <url>
     <loc>https://kohihot.com/impressum/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/impressum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/impressum/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/impressum/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/impressum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/impressum/" />
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://kohihot.com/en/impressum/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/impressum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/impressum/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/impressum/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/impressum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/impressum/" />
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://kohihot.com/pl/impressum/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/impressum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/impressum/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/impressum/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/impressum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/impressum/" />
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://kohihot.com/ru/impressum/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/impressum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/impressum/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/impressum/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/impressum/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/impressum/" />
     <lastmod>2026-08-01</lastmod>
@@ -35,6 +101,8 @@
   <url>
     <loc>https://kohihot.com/datenschutz/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/datenschutz/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/datenschutz/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/datenschutz/" />
     <lastmod>2026-08-01</lastmod>
@@ -43,10 +111,24 @@
   </url>
 
   <url>
-    <loc>https://kohihot.com/ru/impressum/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/impressum/" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/impressum/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/impressum/" />
+    <loc>https://kohihot.com/en/datenschutz/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/datenschutz/" />
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+  <url>
+    <loc>https://kohihot.com/pl/datenschutz/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/datenschutz/" />
     <lastmod>2026-08-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -55,6 +137,8 @@
   <url>
     <loc>https://kohihot.com/ru/datenschutz/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/datenschutz/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/datenschutz/" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/datenschutz/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/datenschutz/" />
     <lastmod>2026-08-01</lastmod>
