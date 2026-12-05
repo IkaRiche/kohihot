@@ -1665,3 +1665,7 @@ a {
     align-items: flex-start;
   }
 }
+
+/* Contextual specialist referrals, in the existing footer. */
+.footer-brand .related-offers { margin-top: 1rem; }
+.footer-brand .related-offers a { color: inherit; text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere; }
