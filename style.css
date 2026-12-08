@@ -1176,8 +1176,9 @@ a {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .main-nav ul {
+/* Localized navigation needs more room than the main content grid. */
+@media (max-width: 1280px) {
+  .main-nav {
     display: none;
   }
   .nav-toggle {
@@ -1186,6 +1187,27 @@ a {
   .header-actions > a.btn--primary {
     display: none;
   }
+}
+@media (max-width: 640px) {
+  .header-inner {
+    width: calc(100% - 2 * var(--space-3));
+    gap: var(--space-2);
+  }
+  .header-inner .brand {
+    gap: var(--space-2);
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .header-inner .brand-mark {
+    width: 2rem;
+    height: 2rem;
+  }
+  .header-inner .brand-word { min-width: 0; }
+  .header-actions { gap: var(--space-2); flex-shrink: 0; }
+  .header-actions > .lang-switch { display: none; }
+  .header-actions > button { width: 2.75rem; height: 2.75rem; }
+}
+@media (max-width: 960px) {
   .intro,
   .engineering-grid,
   .trust,
@@ -1242,6 +1264,7 @@ a {
 }
 
 /* ---------- Mobile nav drawer ---------- */
+:root.mobile-nav-open { overflow-y: hidden; }
 .mobile-nav {
   position: fixed;
   inset: 0;
@@ -1251,10 +1274,16 @@ a {
   flex-direction: column;
   padding: var(--space-6);
   transform: translateX(100%);
-  transition: transform 0.4s var(--ease-out-expo);
+  visibility: hidden;
+  pointer-events: none;
+  overflow-y: auto;
+  transition: transform 0.4s var(--ease-out-expo), visibility 0s linear 0.4s;
 }
 .mobile-nav.is-open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
 }
 .mobile-nav-head {
   display: flex;
@@ -1291,11 +1320,12 @@ a {
 }
 .booking-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
   margin-bottom: var(--space-6);
 }
 .field {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -1309,6 +1339,9 @@ a {
 }
 .field input,
 .field select {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   min-height: 44px;
   padding: 0 var(--space-4);
   border: 1.5px solid var(--color-border);
@@ -1376,14 +1409,14 @@ a {
   min-height: 1.2em;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .booking-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 560px) {
   .booking-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .booking-summary {
     flex-direction: column;

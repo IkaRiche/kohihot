@@ -189,16 +189,16 @@
         <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       </button>
       <a href="#contact" class="btn btn--primary">Контакты</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <button class="nav-toggle" id="nav-toggle" aria-controls="mobile-nav" aria-label="Открыть меню" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
   </div>
 </header>
 
-<div class="mobile-nav" id="mobile-nav">
+<div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-labelledby="mobile-nav-title" aria-hidden="true" inert>
   <div class="mobile-nav-head">
-    <span class="brand-word"><strong>KOHIHOT</strong><span>Roadside Hotels</span></span>
+    <span class="brand-word" id="mobile-nav-title"><strong>KOHIHOT</strong><span>Roadside Hotels</span></span>
     <button id="mobile-nav-close" aria-label="Закрыть меню" style="width:2.5rem;height:2.5rem;border:1px solid var(--color-border);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -1101,17 +1101,47 @@
   const navToggle = document.getElementById('nav-toggle');
   const mobileNav = document.getElementById('mobile-nav');
   const mobileNavClose = document.getElementById('mobile-nav-close');
+  let mobileBackground = [];
+  function closeMobileNav() {
+    if (!mobileNav.classList.contains('is-open')) return;
+    mobileBackground.forEach(([node, wasInert]) => { node.inert = wasInert; });
+    mobileBackground = [];
+    document.documentElement.classList.remove('mobile-nav-open');
+    if (mobileNav.contains(document.activeElement)) {
+      const target = navToggle.getClientRects().length ? navToggle : document.querySelector('.header-inner .brand');
+      target?.focus({ preventScroll: true });
+    }
+    mobileNav.classList.remove('is-open');
+    mobileNav.inert = true;
+    mobileNav.setAttribute('aria-hidden', 'true');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
   navToggle.addEventListener('click', () => {
+    if (mobileNav.classList.contains('is-open')) return;
+    mobileBackground = [...document.body.children]
+      .filter(node => node !== mobileNav && !['SCRIPT', 'STYLE', 'LINK', 'TEMPLATE'].includes(node.tagName))
+      .map(node => [node, node.inert]);
+    mobileBackground.forEach(([node]) => { node.inert = true; });
+    document.documentElement.classList.add('mobile-nav-open');
+    mobileNav.inert = false;
+    mobileNav.setAttribute('aria-hidden', 'false');
     mobileNav.classList.add('is-open');
     navToggle.setAttribute('aria-expanded', 'true');
+    mobileNavClose.focus({ preventScroll: true });
   });
-  mobileNavClose.addEventListener('click', () => {
-    mobileNav.classList.remove('is-open');
-    navToggle.setAttribute('aria-expanded', 'false');
+  mobileNavClose.addEventListener('click', closeMobileNav);
+  mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMobileNav));
+  mobileNav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { event.preventDefault(); closeMobileNav(); return; }
+    if (event.key !== 'Tab') return;
+    const nodes = [...mobileNav.querySelectorAll('button:not([disabled]),a[href]')];
+    const first = nodes[0], last = nodes[nodes.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
-  mobileNav.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => mobileNav.classList.remove('is-open'))
-  );
+  matchMedia('(max-width: 1280px)').addEventListener('change', (event) => {
+    if (!event.matches) closeMobileNav();
+  });
 
   // Header hide-on-scroll
   const header = document.getElementById('site-header');
