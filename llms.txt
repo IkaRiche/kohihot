@@ -1,8 +1,8 @@
 # KOHIHOT
 
-> KOHIHOT ist Markeninhaber und Betreiber von SMART-STOP 24/7, einer modularen Roadside-Hospitality-Plattform für Autohöfe, Tankstellen und B2B-Standorte entlang deutscher Fernstraßen. Standortpartner erhalten Standortpacht plus 5–8 % vom Net Accommodation Revenue ohne eigenes Baukapital; Investoren erhalten 80–90 % des NOI bei 13–42 Monaten Amortisation je nach Auslastungsszenario; B2B-Kunden können Module als temporäre Unterkunft oder Servicefläche mieten. Die Website ist auf Deutsch (Standard), Englisch, Polnisch und Russisch verfügbar.
+> SMART-STOP 24/7: modular roadside hospitality concept for site partners, investors and B2B projects. German, English, Polish and Russian pages. Availability and economics require site-specific validation; no guaranteed returns.
 
-KOHIHOT tritt als Markeninhaber und Betreiber auf. Die Fertigung der Module erfolgt bei zertifizierten Partnerbetrieben in der EU — KOHIHOT nennt hierbei keinen einzelnen Fertigungsstandort, um Skalierbarkeit über mehrere Partnerbetriebe zu ermöglichen.
+KOHIHOT: Marken- und Projektkonzept. Hersteller, Genehmigung und Standortverfügbarkeit werden projektbezogen bestätigt.
 
 ## Seiten
 
@@ -11,13 +11,9 @@ KOHIHOT tritt als Markeninhaber und Betreiber auf. Die Fertigung der Module erfo
 - [Strona główna (Polski)](https://kohihot.com/pl/): Polska wersja strony głównej z identyczną treścią.
 - [Главная страница (Русский)](https://kohihot.com/ru/): Russische Version der Startseite mit identischem Inhalt.
 
-## Zielgruppen und Ertragslogik
+## Zielgruppen
 
-- Standortpartner: Standortpacht plus 5–8 % vom Net Accommodation Revenue, kein Baukapital, kein eigenes Personal.
-- Investoren: 80–90 % des NOI bis zur Kapitalamortisation, danach 85–90 %; Amortisation 13–42 Monate je nach Szenario; Mengenrabatte auf Modul-CAPEX ab 10 Modulen.
-- B2B-Kunden: Modulmiete für Montage-Teams, temporäre Unterkunft oder Büro-/Servicefläche.
-
-Die Website richtet sich gleichgewichtig an Trucker/Fahrer (Modul Single-3, EU-Mobilitätspaket 45-Stunden-Ruhezeit) und an Familien/Autoreisende (Modul Dual Comfort) — in allen vier Sprachversionen (DE, EN, PL, RU) identisch gewichtet.
+- Standortpartner, Investoren, B2B-Kunden; Konditionen und Verfügbarkeit projektbezogen.
 
 ## Rechtliches
 

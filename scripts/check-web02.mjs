@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync,readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {marketingPages,otherPages} from './build-account-review.mjs';
+const root=process.argv[2]||'.',read=n=>readFileSync(join(root,n),'utf8');
+const review=root!=='.';
+const sitemap=read('sitemap.xml');
+assert.equal((sitemap.match(/<loc>/g)||[]).length,4);
+for(const [file,lang] of Object.entries(marketingPages)){
+ const s=read(file);const canonical='https://kohihot.com/'+(lang==='de'?'':lang+'/');
+ assert(s.includes('rel="canonical" href="'+canonical+'"'));
+ assert.equal((s.match(/<form\b/g)||[]).length,4);
+ assert.equal((s.match(/<form\b[^>]*method="post"/g)||[]).length,4);
+ assert.equal((s.match(/<button disabled type="submit"/g)||[]).length,4);
+ assert(!s.includes('standard_single: 65'));
+ const faq=JSON.parse([...s.matchAll(/<script type="application\/ld\+json">\s*(.*?)\s*<\/script>/gs)].map(x=>x[1]).find(x=>x.includes('"FAQPage"')));
+ assert.equal(faq.mainEntity.length,8);
+ for(const q of faq.mainEntity)assert(s.includes('<summary>'+q.name+'</summary>'));
+ for(const match of s.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(match[1]);
+ if(review){assert(s.includes('noindex,nofollow,noarchive'));assert(s.includes('const reviewFetch'));assert(!s.includes("fetch('/api/"));}
+}
+for(const file of otherPages)assert(read(file).includes('noindex'));
+assert(existsSync(join(root,'404.html')));
+if(review){
+ for(const path of ['schema.sql','wrangler.toml','BOOKING-SETUP.md','functions','admin','scripts','downloads','.git','.github'])assert(!existsSync(join(root,path)),path);
+ assert(read('_headers').includes('X-Robots-Tag: noindex'));
+ assert(read('robots.txt').includes('Disallow: /'));
+}
+console.log('PASS WEB-02 static check '+root);

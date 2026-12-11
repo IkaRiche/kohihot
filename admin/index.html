@@ -125,7 +125,7 @@
 
   <div class="admin-card">
     <h2>Доступ</h2>
-    <p class="hint">Введите ADMIN_TOKEN (задан в Cloudflare Pages → Settings → Environment variables). Токен сохраняется только в этом браузере.</p>
+    <p class="hint">Введите ADMIN_TOKEN (задан в Cloudflare Pages → Settings → Environment variables). Токен используется только в текущем сеансе страницы и не сохраняется в браузере.</p>
     <div class="token-row">
       <input type="password" id="token-input" placeholder="Admin токен" autocomplete="off" />
       <button type="button" class="btn btn--primary" id="token-save">Войти</button>
@@ -136,7 +136,7 @@
   <fieldset id="prices-fieldset" disabled>
     <div class="admin-card">
       <h2>Цены за ночь (EUR)</h2>
-      <p class="hint">2 класса модулей × 3 типа номеров. Изменения применяются сразу после сохранения — сайт получает актуальные цены при следующей загрузке страницы.</p>
+      <p class="hint">2 класса модулей × 3 типа номеров. Изменения применяются после подтверждения API. Нулевая цена означает, что тариф недоступен для бронирования.</p>
 
       <div class="class-group">
         <h3>Standard</h3>
@@ -186,54 +186,61 @@
   const fieldset = document.getElementById('prices-fieldset');
   const saveStatus = document.getElementById('save-status');
 
-  const savedToken = localStorage.getItem('kohihot_admin_token');
-  if (savedToken) {
-    tokenInput.value = savedToken;
-    unlock(savedToken);
-  }
-
+  let adminToken = '';
+  try { localStorage.removeItem('kohihot_admin_token'); } catch {}
   document.getElementById('token-save').addEventListener('click', () => {
     const t = tokenInput.value.trim();
-    if (!t) return;
-    localStorage.setItem('kohihot_admin_token', t);
-    unlock(t);
+    if (t) unlock(t);
   });
-
   async function unlock(token) {
+    fieldset.disabled = true;
+    adminToken = '';
     tokenStatus.textContent = 'Проверка…';
     tokenStatus.className = 'admin-note';
-    await loadPrices();
-    fieldset.disabled = false;
-    tokenStatus.textContent = 'Доступ открыт.';
-    tokenStatus.className = 'admin-note ok';
+    try {
+      const res = await fetch('/api/admin-session', {cache:'no-store',headers:{Authorization:'Bearer '+token}});
+      if (res.status !== 200 || (await res.json()).ok !== true) throw Error('unauthorized');
+      await loadPrices();
+      adminToken = token;
+      tokenInput.value = '';
+      fieldset.disabled = false;
+      tokenStatus.textContent = 'Доступ открыт.';
+      tokenStatus.className = 'admin-note ok';
+    } catch {
+      tokenStatus.textContent = 'Доступ не подтверждён или тарифы недоступны.';
+      tokenStatus.className = 'admin-note err';
+    }
   }
-
   async function loadPrices() {
     try {
-      const res = await fetch('/api/prices');
+      const res = await fetch('/api/prices',{cache:'no-store'});
+      if (!res.ok) throw Error('prices');
       const data = await res.json();
-      (data.prices || []).forEach((p) => {
-        const el = document.getElementById('p-' + p.id);
-        if (el) el.value = p.price_eur;
-      });
+      const prices = new Map((data.prices || []).map(p=>[p.id,p.price_eur]));
+      if (ids.some(id=>!Number.isInteger(prices.get(id))||prices.get(id)<0||prices.get(id)>100000)) throw Error('invalid prices');
+      ids.forEach(id=>document.getElementById('p-'+id).value=prices.get(id));
     } catch (err) {
       saveStatus.textContent = 'Не удалось загрузить текущие цены.';
       saveStatus.className = 'admin-note err';
+      fieldset.disabled = true;
+      throw err;
     }
   }
 
-  document.getElementById('reload-btn').addEventListener('click', loadPrices);
+  document.getElementById('reload-btn').addEventListener('click', () => loadPrices().catch(()=>{}));
 
   document.getElementById('save-btn').addEventListener('click', async () => {
-    const token = localStorage.getItem('kohihot_admin_token') || '';
+    const token = adminToken;
+    if (!token || fieldset.disabled) return;
     const prices = ids.map((id) => ({ id, price_eur: Number(document.getElementById('p-' + id).value) }));
 
-    if (prices.some((p) => !Number.isFinite(p.price_eur) || p.price_eur < 0)) {
-      saveStatus.textContent = 'Проверьте значения — должны быть положительными числами.';
+    if (prices.some(p => !document.getElementById('p-' + p.id).value.trim() || !Number.isInteger(p.price_eur) || p.price_eur < 0 || p.price_eur > 100000)) {
+      saveStatus.textContent = 'Проверьте значения — должны быть целыми числами от 0 до 100000.';
       saveStatus.className = 'admin-note err';
       return;
     }
 
+    fieldset.disabled = true;
     saveStatus.textContent = 'Сохраняем…';
     saveStatus.className = 'admin-note';
     try {
@@ -248,16 +255,17 @@
       if (res.status === 401) {
         saveStatus.textContent = 'Неверный токен. Введите правильный ADMIN_TOKEN выше.';
         saveStatus.className = 'admin-note err';
+        adminToken = '';
         fieldset.disabled = true;
         return;
       }
-      if (!res.ok) throw new Error('bad status');
+      if (!res.ok || (await res.json()).ok !== true) throw new Error('bad status');
       saveStatus.textContent = 'Цены сохранены и уже применяются на сайте.';
       saveStatus.className = 'admin-note ok';
     } catch (err) {
       saveStatus.textContent = 'Ошибка сохранения. Попробуйте ещё раз.';
       saveStatus.className = 'admin-note err';
-    }
+    } finally { fieldset.disabled = !adminToken; }
   });
 </script>
 

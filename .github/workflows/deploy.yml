@@ -1,24 +1,19 @@
-name: Deploy to Cloudflare Pages
-
+name: KOHIHOT WEB-02 validation
 on:
   push:
-    branches:
-      - main
-
+    branches: [main, 'review/kohihot-web02-20261211']
+  pull_request:
+permissions:
+  contents: read
 jobs:
-  deploy:
+  checks:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      deployments: write
-    name: Deploy to Cloudflare Pages
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy --project-name=kohihot-com
+          node-version: '22'
+      - run: node scripts/check-web02.mjs
+      - run: node scripts/check-web02-api.mjs
+      - run: node scripts/check-account-review.mjs
+      - run: node scripts/build-web02.mjs review dist-web02-ci && node scripts/check-web02.mjs dist-web02-ci

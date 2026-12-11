@@ -1,0 +1,14 @@
+{
+  "releaseStatus": "staged_not_applied",
+  "canonical": "https://kohihot.com",
+  "notes": "Read-only marketing redirects; preserve method-sensitive /api and /admin contracts. Do not activate until production and HTTPS are verified. No changes to MX or D1.",
+  "zones": [
+    {"zoneId":"c4b4aea9955025c56bd9d04fa5e48422","hosts":["www.kohihot.com"],"current":"www CNAME to kohihot.com proxied, HTTP 522"},
+    {"zoneId":"81b89a6865e1c4971525f6add87b2f23","hosts":["kohi.hot","www.kohi.hot"],"current":"apex duplicate 200, www missing DNS"}
+  ],
+  "rules": [
+    {"zone":"kohihot.com","expression":"(http.host eq \"www.kohihot.com\" and http.request.method in {\"GET\" \"HEAD\"} and not starts_with(http.request.uri.path, \"/api\") and not starts_with(http.request.uri.path, \"/admin\"))","status":301,"target":"concat(\"https://kohihot.com\", http.request.uri.path)","preserveQueryString":true},
+    {"zone":"kohi.hot","expression":"(http.host in {\"kohi.hot\" \"www.kohi.hot\"} and http.request.method in {\"GET\" \"HEAD\"} and not starts_with(http.request.uri.path, \"/api\") and not starts_with(http.request.uri.path, \"/admin\"))","status":301,"target":"concat(\"https://kohihot.com\", http.request.uri.path)","preserveQueryString":true}
+  ],
+  "rollback":"Re-read current rulesets and DNS before release. Create only scoped rules in zone redirect entrypoint; record new IDs, previous versions and www DNS record. Remove only newly introduced rules/records if rollback is required. Never redirect booking POST with 301."
+}
