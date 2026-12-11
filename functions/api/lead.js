@@ -1,3 +1,4 @@
+import {readBoundedJson} from '../../lib/read-json.mjs';
 // POST /api/lead — принимает заявки от трёх lead-форм (Standort / Investor / B2B)
 // и сохраняет их в D1, таблица "leads". Требует привязку D1 с именем "DB".
 
@@ -15,17 +16,12 @@ export async function onRequestPost(context) {
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') || '')) return json({error:'invalid_content_type'},415);
-  let data;
-  try {
-    const raw = await request.text();
-    if (raw.length > 12000) return json({error:'payload_too_large'},413);
-    data = JSON.parse(raw);
-  } catch {
-    return json({ error: 'invalid_json' }, 400);
-  }
+  const parsed=await readBoundedJson(request);
+  if(parsed.status)return json({error:parsed.error},parsed.status);
+  const data=parsed.data;
 
   if (!data || typeof data !== 'object' || Array.isArray(data)) return json({error:'invalid_payload'},400);
-  const type = String(data.type || '').trim();
+  const type = typeof data.type==='string' ? data.type : '';
   if (!TYPES.includes(type)) {
     return json({ error: 'invalid_type' }, 400);
   }
@@ -41,15 +37,25 @@ export async function onRequestPost(context) {
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
   if (!emailOk) return json({ error: 'invalid_email' }, 400);
 
-  if (!env.DB) {
-    return json({ error: 'db_not_configured' }, 500);
-  }
-
   const allowedFields = FIELDS_BY_TYPE[type];
+  const enums={
+    siteType:['tankstelle','autohof','parkplatz','logistik','sonstiges'],
+    power:['ja','teilweise','nein'],water:['ja','teilweise','nein'],
+    investment:['1-module','cluster','site-network','unklar'],
+    format:['standard','premium','beides'],
+    duration:['lt-6','6-12','12-36','36-plus'],
+    officeNeed:['nur-wohnen','buero-living','nur-buero']
+  };
   const details = {};
   for (const f of allowedFields) {
-    if (data[f] != null) details[f] = String(data[f]).slice(0, 300);
+    if(data[f]==null)continue;
+    if(typeof data[f]!=='string'||data[f].length>300)return json({error:'invalid_detail',field:f},400);
+    const value=data[f].trim();
+    if(enums[f]&&!enums[f].includes(value))return json({error:'invalid_detail',field:f},400);
+    if(f==='headcount'&&value&&(!/^\d+$/.test(value)||Number(value)<1||Number(value)>100000))return json({error:'invalid_detail',field:f},400);
+    details[f]=value;
   }
+  if (!env.DB) return json({error:'db_not_configured'},503);
 
   const id = crypto.randomUUID();
   const createdAt = new Date().toISOString();

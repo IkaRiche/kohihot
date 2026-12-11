@@ -1,3 +1,4 @@
+import {readBoundedJson} from '../../lib/read-json.mjs';
 const TYPES = /^(standard|premium)_(single|double|family)$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -13,12 +14,9 @@ export async function onRequestPost({request, env}) {
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return json({error:'invalid_origin'},403);
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') || '')) return json({error:'invalid_content_type'},415);
-  let data;
-  try {
-    const raw = await request.text();
-    if (raw.length > 12000) return json({error:'payload_too_large'},413);
-    data = JSON.parse(raw);
-  } catch { return json({error:'invalid_json'},400); }
+  const parsed=await readBoundedJson(request);
+  if(parsed.status)return json({error:parsed.error},parsed.status);
+  const data=parsed.data;
   if (!data || typeof data !== 'object' || Array.isArray(data)) return json({error:'invalid_payload'},400);
   const name = typeof data.name === 'string' ? data.name.trim() : '';
   const email = typeof data.email === 'string' ? data.email.trim() : '';

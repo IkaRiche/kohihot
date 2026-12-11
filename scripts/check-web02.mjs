@@ -13,6 +13,8 @@ for(const [file,lang] of Object.entries(marketingPages)){
  assert.equal((s.match(/<form\b[^>]*method="post"/g)||[]).length,4);
  assert.equal((s.match(/<button disabled type="submit"/g)||[]).length,4);
  assert(!s.includes('standard_single: 65'));
+ assert(!/api\.fontshare\.com|80[–-]90\s*%|85[–-]90\s*%|30[–-]45\s*%|<b>€0<\/b>/.test(s),file+' unsupported claim or external font');
+
  const faq=JSON.parse([...s.matchAll(/<script type="application\/ld\+json">\s*(.*?)\s*<\/script>/gs)].map(x=>x[1]).find(x=>x.includes('"FAQPage"')));
  assert.equal(faq.mainEntity.length,8);
  for(const q of faq.mainEntity)assert(s.includes('<summary>'+q.name+'</summary>'));
@@ -22,8 +24,9 @@ for(const [file,lang] of Object.entries(marketingPages)){
 for(const file of otherPages)assert(read(file).includes('noindex'));
 assert(existsSync(join(root,'404.html')));
 if(review){
- for(const path of ['schema.sql','wrangler.toml','BOOKING-SETUP.md','functions','admin','scripts','downloads','.git','.github'])assert(!existsSync(join(root,path)),path);
+ for(const path of ['schema.sql','wrangler.toml','BOOKING-SETUP.md','functions','lib','package.json','admin','scripts','downloads','.git','.github'])assert(!existsSync(join(root,path)),path);
  assert(read('_headers').includes('X-Robots-Tag: noindex'));
+ assert(read('_headers').includes("form-action 'none'")&&read('_headers').includes("connect-src 'none'"));
  assert(read('robots.txt').includes('Disallow: /'));
 }
 console.log('PASS WEB-02 static check '+root);

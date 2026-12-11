@@ -28,5 +28,5 @@ for(const n of files){
  if(mode==='review'&&n==='robots.txt')data=Buffer.from('User-agent: *\nDisallow: /\n');
  const dest=join(out,n);mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,data,{flag:'wx'});
 }
-writeFileSync(join(out,'_headers'),mode==='review'?'/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Content-Security-Policy: form-action \'none\'; connect-src \'none\'\n':'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/admin/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n');
+writeFileSync(join(out,'_headers'),mode==='review'?'/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n  Referrer-Policy: no-referrer\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data:; font-src \'self\'; connect-src \'none\'; form-action \'none\'; frame-ancestors \'none\'; base-uri \'none\'\n':'/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/admin/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n');
 console.log('PASS '+mode+' allowlist: '+files.length+' source assets');

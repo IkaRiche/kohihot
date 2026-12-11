@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-const load=async file=>import('data:text/javascript;base64,'+readFileSync(file).toString('base64'));
+const load=async file=>import(new URL('../'+file,import.meta.url));
 const book=(await load('functions/api/book.js')).onRequestPost,lead=(await load('functions/api/lead.js')).onRequestPost;
 const saved=[];
 function env(rate=83){return {DB:{prepare(sql){return {bind(...args){return {first:async()=>rate===null?null:{price_eur:rate},run:async()=>{saved.push({sql,args});return {success:true}}}}}}}}}
@@ -39,4 +38,16 @@ await pricing({prices:[{id:'standard_double',price_eur:83}]},200);
 await pricing({prices:[{id:'standard_double',price_eur:83}]},401,'Bearer wrong');
 for(const data of [null,{prices:[null]},{prices:[{id:'bad',price_eur:83}]},{prices:[{id:'standard_double',price_eur:83.1}]},{prices:[{id:'standard_double',price_eur:'83'}]},{prices:[{id:'standard_double',price_eur:83},{id:'standard_double',price_eur:84}]}])await pricing(data,400);
 const rateResponse=await priceApi.onRequestGet({env:{DB:rateDB}});assert.equal(rateResponse.headers.get('Cache-Control'),'no-store');count++;
+for(const d of [
+ {type:['site'],name:'QA',email:'qa@example.invalid'},
+ {type:{toString:null},name:'QA',email:'qa@example.invalid'},
+ {type:'site',name:'QA',email:'qa@example.invalid',address:{toString:null}},
+ {type:'site',name:'QA',email:'qa@example.invalid',siteType:'other'},
+ {type:'b2b',name:'QA',email:'qa@example.invalid',headcount:'-1'},
+ {type:'investor',name:'QA',email:'qa@example.invalid',format:['standard']}
+]) await check(lead,d,400);
+await check(book,'ü'.repeat(6500),413,env(),{'Content-Type':'application/json'},true);
+await check(lead,'{}',413,env(),{'Content-Type':'application/json','Content-Length':'999999'},true);
+await check(lead,{type:'site',name:'QA',email:'qa@example.invalid',siteType:'autohof',water:'ja',power:'teilweise',area:'300 m²'},201);
+await check(lead,{type:'b2b',name:'QA',email:'qa@example.invalid',headcount:'8',officeNeed:'buero-living',duration:'6-12'},201);
 console.log('PASS '+count+' total booking, lead, admin-session and price API mock scenarios');

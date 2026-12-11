@@ -1,3 +1,4 @@
+import {readBoundedJson} from '../../lib/read-json.mjs';
 // GET  /api/prices — публичный список цен на номера (используется сайтом для расчёта стоимости).
 // PUT  /api/prices — обновление цен. Защищено токеном: Authorization: Bearer <ADMIN_TOKEN>.
 // Модель: 2 класса модулей (standard/premium) x 3 типа номеров (single/double/family) = 6 строк.
@@ -32,14 +33,9 @@ export async function onRequestPut(context) {
   const origin=request.headers.get('Origin');
   if(origin&&origin!==new URL(request.url).origin)return json({error:'invalid_origin'},403);
   if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type')||''))return json({error:'invalid_content_type'},415);
-  let data;
-  try {
-    const raw=await request.text();
-    if(raw.length>12000)return json({error:'payload_too_large'},413);
-    data=JSON.parse(raw);
-  } catch {
-    return json({ error: 'invalid_json' }, 400);
-  }
+  const parsed=await readBoundedJson(request);
+  if(parsed.status)return json({error:parsed.error},parsed.status);
+  const data=parsed.data;
 
   const prices = Array.isArray(data?.prices) ? data.prices : [];
   if (!prices.length) {

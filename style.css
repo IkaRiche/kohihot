@@ -4,12 +4,11 @@
    ============================================================ */
 
 /* ---------- Fonts ---------- */
-/* Cabinet Grotesk (Fontshare) — display / headings: precise, geometric, technical */
-/* Satoshi (Fontshare) — body: clean, neutral, highly legible */
+/* Local system fonts: no third-party font request. */
 
 :root {
-  --font-display: 'Cabinet Grotesk', 'Segoe UI', Arial, sans-serif;
-  --font-body: 'Satoshi', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Segoe UI', Arial, sans-serif;
 
   /* ---------- Type scale (fluid clamp) ---------- */
   --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
