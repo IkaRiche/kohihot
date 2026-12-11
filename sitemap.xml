@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kohihot.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kohihot.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kohihot.com/pl/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://kohihot.com/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://kohihot.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kohihot.com/en/" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://kohihot.com/pl/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://kohihot.com/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kohihot.com/" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
