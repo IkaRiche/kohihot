@@ -1317,7 +1317,7 @@ a {
   padding: clamp(var(--space-6), 4vw, var(--space-10));
   box-shadow: var(--shadow-md);
 }
-.booking-grid {
+.enquiry-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-5);
@@ -1402,19 +1402,19 @@ a {
 .booking-summary .btn {
   margin-left: auto;
 }
-.booking-note {
+.enquiry-note {
   margin-top: var(--space-4);
   font-size: var(--text-sm);
   min-height: 1.2em;
 }
 
 @media (max-width: 1100px) {
-  .booking-grid {
+  .enquiry-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 560px) {
-  .booking-grid {
+  .enquiry-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .booking-summary {
@@ -1727,3 +1727,5 @@ a.sr-only:focus{position:fixed;top:.5rem;left:.5rem;width:auto;height:auto;clip:
  .hero-actions{gap:.5rem;}
  .hero-badge{font-size:.7rem;letter-spacing:.045em;}
 }
+
+.web02-project-status{font-weight:600;line-height:1.5;margin-block:.6rem;color:#fff;max-width:65ch;}

@@ -6,7 +6,7 @@ if(!['review','production'].includes(mode)||!/^dist-web02(?:-[a-z0-9-]+)?$/.test
 if(mode==='production'&&process.env.KOHIHOT_RELEASE!=='approved')throw Error('Production approval required');
 const msgs={de:'Testversion – keine Datenübermittlung, keine Buchung.',en:'Review only – no data transmission or booking.',pl:'Wersja testowa – bez przesyłania danych i rezerwacji.',ru:'Тестовая версия — данные не отправляются, бронирование не создаётся.'};
 const files=[...Object.keys(marketingPages),...otherPages,...publicAssets.filter(n=>!n.startsWith('downloads/')),'404.html','robots.txt'];
-if(mode==='production')files.push('admin/index.html');
+// Booking and price administration are disabled until a hotel opens.
 for(const n of files){
  let p='.';for(const seg of n.split('/')){p=join(p,seg);if(lstatSync(p).isSymbolicLink())throw Error('Symlink '+n);}
  let data=readFileSync(n);

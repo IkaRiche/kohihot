@@ -9,10 +9,11 @@ assert.equal((sitemap.match(/<loc>/g)||[]).length,4);
 for(const [file,lang] of Object.entries(marketingPages)){
  const s=read(file);const canonical='https://kohihot.com/'+(lang==='de'?'':lang+'/');
  assert(s.includes('rel="canonical" href="'+canonical+'"'));
- assert.equal((s.match(/<form\b/g)||[]).length,4);
- assert.equal((s.match(/<form\b[^>]*method="post"/g)||[]).length,4);
- assert.equal((s.match(/<button disabled type="submit"/g)||[]).length,4);
- assert(!s.includes('standard_single: 65'));
+ assert.equal((s.match(/<form\b/g)||[]).length,3);
+ assert.equal((s.match(/<form\b[^>]*method="post"/g)||[]).length,3);
+ assert.equal((s.match(/<button disabled type="submit"/g)||[]).length,3);
+ assert(!/booking-form|lead-tab-booking|data-lead-tab="booking"|\/api\/(book|prices)|name="checkin"|name="checkout"/.test(s),file+' booking must not exist');
+ assert(s.includes('web02-project-status'));
  assert(!/api\.fontshare\.com|80[–-]90\s*%|85[–-]90\s*%|30[–-]45\s*%|<b>€0<\/b>/.test(s),file+' unsupported claim or external font');
 
  const faq=JSON.parse([...s.matchAll(/<script type="application\/ld\+json">\s*(.*?)\s*<\/script>/gs)].map(x=>x[1]).find(x=>x.includes('"FAQPage"')));

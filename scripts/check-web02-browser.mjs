@@ -74,17 +74,18 @@ try{
           assert(nav,'mobile menu '+width+' '+path);
         }
         const form=await evaluate(`(async()=>{
-          const t=document.querySelector('#lead-tab-site'),b=document.querySelector('#lead-tab-booking');
+          const t=document.querySelector('#lead-tab-site'),b=document.querySelector('#lead-tab-b2b');
+          if(document.querySelectorAll('.lead-tab').length!==3||document.querySelectorAll('form').length!==3||document.querySelector('#booking-form')||document.querySelector('[data-lead-tab="booking"]'))return false;
           t.click();t.focus();t.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));
           if(b.getAttribute('aria-selected')!=='true'||document.activeElement!==b)return false;
-          const f=document.getElementById('booking-form'),c=f.elements.checkin,o=f.elements.checkout;
-          c.value='2099-01-01';o.value='2099-01-03';c.dispatchEvent(new Event('change'));o.dispatchEvent(new Event('change'));
-          f.elements.roomType.value='single';f.elements.roomType.dispatchEvent(new Event('change'));
-          if(f.elements.guests.value!=='1'||!document.querySelector('#booking-submit').disabled)return false;
-          t.click();const lead=document.querySelector('#lead-panel-site');lead.elements.name.value='Synthetic QA';lead.elements.email.value='qa@example.invalid';
-          lead.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
-          await new Promise(r=>setTimeout(r,50));
-          return !!lead.querySelector('.booking-note').textContent&&lead.elements.name.value==='Synthetic QA';
+          for(const key of ['site','investor','b2b']){
+            document.querySelector('#lead-tab-'+key).click();
+            const lead=document.querySelector('#lead-panel-'+key);lead.elements.name.value='Synthetic QA';lead.elements.email.value='qa@example.invalid';
+            lead.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+            await new Promise(r=>setTimeout(r,50));
+            if(!lead.querySelector('.enquiry-note').textContent||lead.elements.name.value!=='Synthetic QA')return false;
+          }
+          return true;
         })()`);
         assert(form,'review form isolation / keyboard '+width+' '+path);
         if([390,1440].includes(width)){
